@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Localdesk: free PDF, Word, signing, compression, OCR, image and encryption tools that run entirely in your browser. Your files never leave your device, and it works offline." />
+    <meta name="theme-color" content="#f4efe6" />
+    <script>
+      // Pick the theme before the page paints (no flash): saved choice, else the viewer's or system setting.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('hk-theme'); } catch (e) {}
+        var d = document.documentElement;
+        if (t !== 'light' && t !== 'dark') {
+          var v = d.getAttribute('data-theme');
+          t = v === 'light' || v === 'dark' ? v : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        }
+        d.setAttribute('data-hk-theme', t);
+        d.style.colorScheme = t;
+      })();
+    </script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Localdesk" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Localdesk · File tools that never leave your desk</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
